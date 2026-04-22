@@ -1,0 +1,60 @@
+DJI RC-N1 -> FPV Kamikaze Drone Rework
+======================================
+
+Credits:
+- Original base code and reverse-engineering: ivanyakymenko
+- This package: rework for FPV Kamikaze Drone mappings and setup
+
+What this is:
+- A free community rework that lets DJI RC-N1 act as a controller on Windows.
+
+What you need:
+1) Windows 10/11
+2) DJI RC-N1
+3) USB-C data cable
+4) Python 3.9+
+5) DJI Assistant 2 (Consumer Drones Series)
+
+Download links:
+- Python: https://www.python.org/downloads/
+- DJI Assistant 2: https://www.dji.com/downloads/softwares/dji-assistant-2-consumer-drones-series
+
+Install steps:
+1) Install Python
+2) Install DJI Assistant 2, then close it
+3) Open terminal in this folder
+4) Run:
+   py -m pip install -r requirements.txt
+5) Turn on RC-N1
+6) Connect RC-N1 with the BOTTOM USB-C port
+7) Run:
+   start.bat
+
+Manual run command:
+- py main.py --profile kamikaze --output xinput
+
+If needed, force COM port:
+- py main.py --profile kamikaze --output xinput --port COM7
+
+List COM ports:
+- py main.py --list-ports
+
+Target mapping for FPV Kamikaze Drone:
+- Left vertical: forward/back
+- Left horizontal: right/left
+- Right vertical: altitude
+- Right horizontal: yaw
+- Camera wheel: zoom triggers
+
+Quick troubleshooting:
+- No controller response:
+  * start emulator first, then game
+  * rebind axes in game settings
+- Wrong COM selected:
+  * use --list-ports and pick "For Protocol"
+- No serial device shown:
+  * use bottom RC USB-C port and a data cable
+- Python not found:
+  * use py launcher, or reinstall Python with PATH option
+
+This project is unofficial and provided as-is.
